@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV | Julia Haynes</title>
+  <meta name="description" content="Curriculum vitae of Julia Haynes, astrophysicist and data scientist.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">Julia Haynes</a>
+    <ul>
+      <li><a class="link" href="index.html#research">Research</a></li>
+      <li><a class="link" href="publications.html">Publications</a></li>
+      <li><a class="link active" href="cv.html">CV</a></li>
+      <li><a class="link" href="index.html#aboutme">About Me</a></li>
+    </ul>
+  </nav>
+
+  <main class="cv-page">
+    <div class="cv-header">
+      <h1 class="page-title">CV</h1>
+      <a class="cv-download" href="cv.pdf" download="Julia_Haynes_CV.pdf">Download PDF</a>
+    </div>
+    <div class="cv-pages" id="cv-pages" aria-label="Julia Haynes CV"></div>
+    <p class="cv-fallback">Can't see the CV? <a href="cv.pdf" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+  </main>
+
+  <footer>
+    <span class="credit">
+      Background: <a href="Images/h.jpg" target="_blank" rel="noopener">Carina Nebula Complex</a>, NASA Roman Space Telescope (NASA, STScI, Caltech/IPAC)
+    </span>
+    <span>
+      <a href="mailto:juliahaynes.astro@gmail.com">Email</a>
+    </span>
+  </footer>
+
+  <script>
+    // Show the small background instantly, then swap in the full-res one once it's downloaded
+    const full = new Image();
+    full.src = "Images/h.jpg";
+    full.onload = () => {
+      document.body.style.backgroundImage = 'url("Images/h.jpg")';
+    };
+  </script>
+
+  <!-- Render cv.pdf as full-width white pages (no grey viewer), with clickable links -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    const container = document.getElementById("cv-pages");
+    let lastWidth = 0;
+
+    async function renderCV() {
+      const width = container.clientWidth;
+      if (width === lastWidth) return;
+      lastWidth = width;
+      container.innerHTML = "";
+
+      const pdf = await pdfjsLib.getDocument("cv.pdf").promise;
+      const dpr = window.devicePixelRatio || 1;
+
+      for (let n = 1; n <= pdf.numPages; n++) {
+        const page = await pdf.getPage(n);
+        const vp = page.getViewport({ scale: width / page.getViewport({ scale: 1 }).width });
+
+        const wrap = document.createElement("div");
+        wrap.className = "cv-sheet";
+        wrap.style.height = vp.height + "px";
+
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.floor(vp.width * dpr);
+        canvas.height = Math.floor(vp.height * dpr);
+        canvas.style.width = vp.width + "px";
+        canvas.style.height = vp.height + "px";
+        wrap.appendChild(canvas);
+        container.appendChild(wrap);
+
+        await page.render({
+          canvasContext: canvas.getContext("2d"),
+          viewport: vp,
+          transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null
+        }).promise;
+
+        // Make the PDF's links (DOIs, videos, emails) clickable
+        for (const a of await page.getAnnotations()) {
+          const href = a.url || a.unsafeUrl;
+          if (a.subtype !== "Link" || !href) continue;
+          const [x1, y1, x2, y2] = vp.convertToViewportRectangle(a.rect);
+          const link = document.createElement("a");
+          link.href = href;
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.className = "cv-link";
+          link.style.left = Math.min(x1, x2) + "px";
+          link.style.top = Math.min(y1, y2) + "px";
+          link.style.width = Math.abs(x2 - x1) + "px";
+          link.style.height = Math.abs(y2 - y1) + "px";
+          wrap.appendChild(link);
+        }
+      }
+    }
+
+    renderCV().catch(() => {
+      container.innerHTML = '<p class="cv-fallback">The CV preview couldn\'t load. <a href="cv.pdf" target="_blank" rel="noopener">Open the PDF</a>.</p>';
+    });
+
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(renderCV, 300);
+    });
+  </script>
+
+</body>
+</html>

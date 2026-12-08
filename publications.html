@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publications | Julia Haynes</title>
+  <meta name="description" content="Publications and software by Julia Haynes: brown dwarfs, JWST spectroscopy, machine learning, and gravitational-wave population synthesis.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+  <script>
+    // Show small Orion instantly, then swap in full-res once downloaded
+    const full = new Image();
+    full.src = "Images/orion.jpeg";
+    full.onload = () => {
+      document.body.style.backgroundImage = 'url("Images/orion.jpeg")';
+    };
+  </script>
+<body class="pubs-page">
+
+  <nav>
+    <a href="index.html" class="logo">Julia Haynes</a>
+    <ul>
+      <li><a class="link" href="index.html#research">Research</a></li>
+      <li><a class="link active" href="publications.html">Publications</a></li>
+      <li><a class="link" href="cv.html">CV</a></li>
+      <li><a class="link" href="index.html#aboutme">About Me</a></li>
+    </ul>
+  </nav>
+
+  <main class="pubs">
+    <h1 class="page-title">Publications</h1>
+
+    <section class="pub-group">
+      <h2>First-author <span class="count">(1)</span></h2>
+      <ol class="pub-list">
+        <li>
+          <p class="pub-title">Using Machine Learning to Identify Ultracool Dwarfs in Deep JWST Surveys</p>
+          <p class="pub-authors"><strong>Haynes, J.</strong>, Burgasser, A. J., et al.</p>
+          <p class="pub-venue">2026, RNAAS, 10, 290</p>
+          <p class="pub-links">
+            <a href="https://doi.org/10.3847/2515-5172/aeb4a8" target="_blank" rel="noopener">doi:10.3847/2515-5172/aeb4a8</a>
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="pub-group">
+      <h2>Co-author <span class="count">(2)</span></h2>
+      <ol class="pub-list">
+        <li>
+          <p class="pub-title">JWST/NIRSpec Spectral Standards for M, L, and T Dwarfs and Subdwarfs</p>
+          <p class="pub-authors">Pritchard, E., Loritsch, M., <strong>Haynes, J.</strong>, et al.</p>
+          <p class="pub-venue">2026, RNAAS, 10, 144</p>
+          <p class="pub-links">
+            <a href="https://doi.org/10.3847/2515-5172/ae736f" target="_blank" rel="noopener">doi:10.3847/2515-5172/ae736f</a>
+          </p>
+        </li>
+        <li>
+          <p class="pub-title">How Common Are Common Envelopes? Quantifying Their Role in Forming Gravitational-Wave Sources</p>
+          <p class="pub-authors">Broekgaarden, F. S., Lam, A., Levina, S., et al. (incl. <strong>Haynes, J.</strong>)</p>
+          <p class="pub-venue">2026, arXiv e-prints, arXiv:2606.05322</p>
+          <p class="pub-links">
+            <a href="https://arxiv.org/abs/2606.05322" target="_blank" rel="noopener">arXiv:2606.05322</a>
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="pub-group">
+      <h2>In preparation <span class="count">(3)</span></h2>
+      <ol class="pub-list">
+        <li>
+          <p class="pub-title">Using VAEs to Accelerate Atmospheric Analysis for Brown Dwarfs</p>
+          <p class="pub-authors"><strong>Haynes, J.</strong>, Burgasser, A. J., et al.</p>
+          <p class="pub-venue">In prep.</p>
+        </li>
+        <li>
+          <p class="pub-title">Using LLMs to Find Model Assumptions for Population Synthesis Simulations</p>
+          <p class="pub-authors"><strong>Haynes, J.</strong>, Broekgaarden, F. S., et al.</p>
+          <p class="pub-venue">In prep.</p>
+        </li>
+        <li>
+          <p class="pub-title">A Forward Model of Lunar Cratering History</p>
+          <p class="pub-authors"><strong>Haynes, J.</strong>, Kipping, D.</p>
+          <p class="pub-venue">In prep.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="pub-group">
+      <h2>Software <span class="count">(2)</span></h2>
+      <ol class="pub-list">
+        <li>
+          <p class="pub-title">UCDfinder: Machine Learning Identification of Ultracool Dwarfs in JWST/NIRSpec PRISM Spectra (v1.0.0)</p>
+          <p class="pub-authors"><strong>Haynes, J.</strong></p>
+          <p class="pub-venue">2026, Zenodo &middot; code accompanying Haynes et al. 2026, RNAAS, 10, 290</p>
+          <p class="pub-links">
+            <a href="https://doi.org/10.5281/zenodo.24703361" target="_blank" rel="noopener">doi:10.5281/zenodo.24703361</a>
+          </p>
+        </li>
+        <li>
+          <p class="pub-title">GROWL Catalog: A Standardized, Public Catalog of Compact-Binary Population Simulations from the Literature</p>
+          <p class="pub-authors">GROWL Lab (incl. <strong>Haynes, J.</strong>)</p>
+          <p class="pub-venue">2026, GitHub</p>
+          <p class="pub-desc">Developed the LLM-generated model-assumption table for the catalog, standardizing parameters across binary population synthesis simulations.</p>
+          <p class="pub-links">
+            <a href="https://github.com/growl-lab/growl-catalog" target="_blank" rel="noopener">github.com/growl-lab/growl-catalog</a>
+          </p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <span class="credit">
+      Background: <a href="Images/orion.jpeg" target="_blank" rel="noopener">Orion Nebula</a>, NASA Roman Space Telescope (NASA, STScI, Caltech/IPAC)
+    </span>
+    <span>
+      <a href="mailto:juliahaynes.astro@gmail.com">Email</a>
+    </span>
+  </footer>
+
+</body>
+</html>

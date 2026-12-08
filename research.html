@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research | Julia Haynes</title>
+  <meta name="description" content="Research by Julia Haynes: machine learning for brown dwarfs in JWST spectra, LLMs for binary population synthesis, and lunar cratering models.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">Julia Haynes</a>
+    <ul>
+      <li><a class="link active" href="research.html">Research</a></li>
+      <li><a class="link" href="publications.html">Publications</a></li>
+      <li><a class="link" href="cv.html">CV</a></li>
+      <li><a class="link" href="index.html#aboutme">About Me</a></li>
+    </ul>
+  </nav>
+
+  <main class="research">
+    <h1 class="page-title">Research</h1>
+
+    <!-- ================= CURRENT ================= -->
+    <section class="research-group">
+      <h2>Current</h2>
+
+      <article class="project">
+        <p class="project-meta">2025 – present · UC San Diego · Advisor: Prof. Adam Burgasser</p>
+        <h3 class="project-title">Machine-Learning Classification of Brown Dwarfs in JWST Spectra</h3>
+        <img class="project-img" src="Images/STScI-01EVVCTWM2ZB706ZMZ547S2PNY.tif.jpeg" alt="Artist's illustration of a banded brown dwarf">
+        <div class="project-desc">
+          <p>
+            Deep JWST surveys built to find distant galaxies also pick up brown dwarfs, which can
+            masquerade as high-redshift sources. I built a machine-learning classifier that isolates
+            these brown dwarf contaminants in JWST/NIRSpec PRISM spectra and applied it to all eight
+            releases of the North ecliptic pole EXtragalactic Unified Survey (NEXUS), roughly 1,000
+            sources each. It reached 100% brown dwarf recall and recovered sources that visual
+            inspection had missed.
+          </p>
+          <p>
+            Building on this, I developed a variational autoencoder (VAE) that emulates brown dwarf
+            atmospheric models, generating model spectra more than 2,000× faster than linear
+            interpolation, to speed up atmospheric fitting.
+          </p>
+        </div>
+        <p class="project-links">
+          <a href="https://doi.org/10.3847/2515-5172/aeb4a8" target="_blank" rel="noopener">Research note</a>
+          <a href="https://doi.org/10.5281/zenodo.24703361" target="_blank" rel="noopener">UCDfinder code</a>
+          <a href="https://youtu.be/5bfuD9yACqs?si=2TFCJl6REkbq25XZ" target="_blank" rel="noopener">Talk at Caltech</a>
+        </p>
+      </article>
+
+      <article class="project">
+        <p class="project-meta">2025 – present · UC San Diego · Advisor: Prof. Floor Broekgaarden</p>
+        <h3 class="project-title">Using LLMs to Find Model Assumptions for Binary Population Synthesis</h3>
+        <img class="project-img" src="Images/0b596b04-5e63-456f-afc8-88b2184182e8.jpg.webp" alt="Illustration of two merging black holes warping spacetime">
+        <div class="project-desc">
+          <p>
+            Binary population synthesis studies make many modeling choices, from common-envelope
+            physics to natal kicks, that are reported inconsistently across papers. I built an LLM
+            pipeline that extracts and compares these model assumptions across the literature,
+            mapping which regions of parameter space have been explored and how parameters correlate.
+          </p>
+          <p>
+            I also mentored an undergraduate on an extension project analyzing the resulting
+            parameter distributions and correlations.
+          </p>
+        </div>
+        <p class="project-links">
+          <a href="https://julia-haynes.github.io/Popsynth-Metadata-LLM-Table/" target="_blank" rel="noopener">Public table</a>
+          <a href="https://youtu.be/v87Dt5GBAVg?si=39Wo5iM-DZrU_L_1" target="_blank" rel="noopener">Talk at Ensenada</a>
+        </p>
+      </article>
+
+      <article class="project">
+        <p class="project-meta">2026 – present · UC San Diego · Advisor: Prof. Floor Broekgaarden</p>
+        <h3 class="project-title">GROWL: Cataloging Population Synthesis Simulations</h3>
+        <!-- Replace this placeholder with: <img class="project-img" src="Images/your-growl-image.jpg" alt="..."> -->
+        <div class="project-img project-img-placeholder">Image coming soon</div>
+        <div class="project-desc">
+          <p>
+            I co-lead the GROWL taskforce, a team of about 50 UC San Diego undergraduates building a
+            standardized, public catalog of compact-binary population synthesis simulations from the
+            literature. I run the weekly taskforce meeting and meet one-on-one with students, and my
+            LLM-generated model-assumption table forms the basis the students verify against.
+          </p>
+        </div>
+        <p class="project-links">
+          <a href="https://github.com/growl-lab/growl-catalog" target="_blank" rel="noopener">GROWL Catalog</a>
+        </p>
+      </article>
+    </section>
+
+    <!-- ================= PAST ================= -->
+    <section class="research-group">
+      <h2>Past</h2>
+
+      <article class="project">
+        <p class="project-meta">2023 – 2025 · Columbia University · Advisor: Prof. David Kipping</p>
+        <h3 class="project-title">Lunar Crater Forward Simulation</h3>
+        <!-- Replace this placeholder with: <img class="project-img" src="Images/your-lunar-image.jpg" alt="..."> -->
+        <div class="project-img project-img-placeholder">Image coming soon</div>
+        <div class="project-desc">
+          <p>
+            Selected for a paid C.U.R.E. summer research fellowship in the Cool Worlds Lab, I built a
+            forward model from scratch that simulates the Moon's cratering history, fit to the observed
+            crater size–frequency distribution and crater counts. Key challenges included optimizing an
+            O(n²) crater-survival calculation to make long simulations tractable, and visualizing how
+            the crater population evolves over time. A paper is in preparation.
+          </p>
+        </div>
+        <p class="project-links">
+          <a href="https://be910.github.io/LunarCrater/moon.html" target="_blank" rel="noopener">Crater animation</a>
+          <a href="https://be910.github.io/LunarCrater/index.html" target="_blank" rel="noopener">Lunar Cratering Explained</a>
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <span class="credit">
+      Background: <a href="Images/h.jpg" target="_blank" rel="noopener">Carina Nebula Complex</a>, NASA Roman Space Telescope (NASA, STScI, Caltech/IPAC)<br>
+      Brown dwarf illustration: Tim Pyle<br>
+      Gravitational-wave illustration: Victor de Schwanberg
+    </span>
+    <span>
+      <a href="mailto:juliahaynes.astro@gmail.com">Email</a>
+    </span>
+  </footer>
+
+  <script>
+    // Show the small background instantly, then swap in the full-res one once it's downloaded
+    const full = new Image();
+    full.src = "Images/h.jpg";
+    full.onload = () => {
+      document.body.style.backgroundImage = 'url("Images/h.jpg")';
+    };
+  </script>
+
+</body>
+</html>

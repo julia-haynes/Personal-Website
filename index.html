@@ -11,14 +11,22 @@
   <link rel="stylesheet" href="style.css">
 
 </head>
+  <script>
+    // Show the small background instantly, then swap in the full-res one once it's downloaded
+    const full = new Image();
+    full.src = "Images/h.jpg";
+    full.onload = () => {
+      document.body.style.backgroundImage = 'url("Images/h.jpg")';
+    };
+  </script>
 <body>
 
   <nav>
     <a href="index.html" class="logo">Julia Haynes</a>
     <ul>
-      <li><a class="link" href="#research">Research</a></li>
+      <li><a class="link" href="research.html">Research</a></li>
       <li><a class="link" href="publications.html">Publications</a></li>
-      <li><a class="link" href="#cv">CV</a></li>
+      <li><a class="link" href="cv.html">CV</a></li>
       <li><a class="link" href="#aboutme">About Me</a></li>
     </ul>
   </nav>
@@ -66,8 +74,7 @@
 
   <footer>
     <span class="credit">    <span class="credit">Background: Carina Nebula Complex, NASA Roman Space Telescope (NASA, STScI, Caltech/IPAC) <br>
-        Brown dwarf illustration: Victor de Schwanberg <br>
-        Gravitational-wave illustration: Tim Pyle
+        Brown dwarf illustration: Tim Pyle, Gravitational-wave illustration: Victor de Schwanberg<br>
     </span></span>
     <span>
       <a href="mailto:juliahaynes.astro@gmail.com">Email</a>
