@@ -222,6 +222,11 @@
       .buttons { justify-content: center; }
       footer { justify-content: center; text-align: center; }
       footer a { margin: 0 0.75rem; }
+            body { background-size: cover; background-position: top center; }
+      .hero { grid-template-columns: minmax(0, 1fr); }
+      .gallery { gap: 1rem; }
+      .gallery img { width: 42vw; max-width: 190px; }
+      .info-email { font-size: 0.8rem; letter-spacing: 0.04em; }
     }
 
 /* ---------- Publications page ---------- */
